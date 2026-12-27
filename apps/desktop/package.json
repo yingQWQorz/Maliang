@@ -1,0 +1,41 @@
+{
+  "name": "huidamaliang-desktop",
+  "version": "1.2.1",
+  "description": "惠大马良生图工作台桌面版",
+  "main": "main.js",
+  "author": "HuidaMaliang",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.huidamaliang.desktop",
+    "productName": "惠大马良",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "惠大马良-生图工作台-${version}.${ext}"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "icon.ico",
+      "icon.png"
+    ]
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-builder": "24.13.3"
+  }
+}

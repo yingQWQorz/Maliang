@@ -1,0 +1,148 @@
+/* 惠大马良 - 主题变量（参考 OJ Insight 的暗色 / 浅色双主题）
+   默认深色；通过 data-night="true|false" 切换。 */
+
+:root,
+[data-night='true'] {
+  color-scheme: dark;
+  --bg: #0a0d11;
+  --sidebar: #0d1116;
+  --panel: #11161c;
+  --panel-soft: #141a21;
+  --input: #0f141a;
+  --line: #242c35;
+  --line-soft: #1c232b;
+  --text: #e9edf1;
+  --muted: #7d8995;
+  --accent: #61d58a;
+  --accent-deep: #267444;
+  --danger: #ef777f;
+  --interactive-hover: #171e25;
+  --interactive-border-hover: #465563;
+
+  /* 兼容旧变量名（画布页等使用） */
+  --bg-elevated: #11161c;
+  --bg-soft: #141a21;
+  --surface: #11161c;
+  --surface-2: #141a21;
+  --border: #242c35;
+  --text-soft: #a4b0bb;
+  --text-faint: #6c7885;
+  --brand: #61d58a;
+  --brand-strong: #8fe9ac;
+  --brand-soft: rgba(97, 213, 138, 0.12);
+  --bubble-user: #17271d;
+  --bubble-user-text: #dff7e7;
+  --bubble-ai: #11161c;
+  --bubble-ai-text: #e9edf1;
+  --nav-active-text: #dff7e7;
+  --nav-active-bg: #17231c;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.34);
+  --radius: 12px;
+  --radius-sm: 9px;
+
+  /* 按钮 / 弹层 / 骨架屏 */
+  --btn-bg: #256a3d;
+  --btn-bg-hover: #2b7846;
+  --btn-border: #3d965d;
+  --btn-text: #effff4;
+  --overlay: rgba(4, 7, 10, 0.8);
+  --skeleton-hi: #1f2933;
+  --hero-glow: rgba(97, 213, 138, 0.2);
+}
+
+[data-night='false'] {
+  color-scheme: light;
+  --bg: #f3f6f4;
+  --sidebar: #eaf0ec;
+  --panel: #ffffff;
+  --panel-soft: #f4f8f5;
+  --input: #ffffff;
+  --line: #d5e0d9;
+  --line-soft: #e4ece7;
+  --text: #18231c;
+  --muted: #62706a;
+  --accent: #267444;
+  --accent-deep: #1f5c37;
+  --danger: #c4434f;
+  --interactive-hover: #e6efe9;
+  --interactive-border-hover: #8eab9b;
+
+  --bg-elevated: #ffffff;
+  --bg-soft: #eaf0ec;
+  --surface: #ffffff;
+  --surface-2: #f4f8f5;
+  --border: #d5e0d9;
+  --text-soft: #4b5a53;
+  --text-faint: #7d8b84;
+  --brand: #267444;
+  --brand-strong: #1f5c37;
+  --brand-soft: rgba(38, 116, 68, 0.10);
+  --bubble-user: #dff2e5;
+  --bubble-user-text: #124f29;
+  --bubble-ai: #ffffff;
+  --bubble-ai-text: #18231c;
+  --nav-active-text: #124f29;
+  --nav-active-bg: #dff2e5;
+  --shadow: 0 8px 24px rgba(20, 40, 28, 0.08);
+  --shadow-lg: 0 18px 44px rgba(20, 40, 28, 0.14);
+
+  --btn-bg: #267444;
+  --btn-bg-hover: #1f5c37;
+  --btn-border: #267444;
+  --btn-text: #ffffff;
+  --overlay: rgba(18, 28, 23, 0.62);
+  --skeleton-hi: #eef4f0;
+  --hero-glow: rgba(38, 116, 68, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, strong, b {
+  font-family: Inter, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, box-shadow 0.15s ease;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}

@@ -1,0 +1,42 @@
+{
+  "name": "huidamaliang-monitor",
+  "version": "1.1.0",
+  "description": "惠大马良后台进度监控（本地软件，只读）",
+  "main": "main.js",
+  "author": "HuidaMaliang",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.huidamaliang.monitor",
+    "productName": "惠大马良-后台监控",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "HuidaMaliang-Monitor-${version}.${ext}"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.ico",
+      "icon.png"
+    ]
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-builder": "24.13.3"
+  }
+}

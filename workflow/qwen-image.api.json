@@ -1,0 +1,78 @@
+{
+  "2": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "16": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "10": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "17": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": ["2", 0],
+      "shift": 1.73,
+      "sampling": "flow"
+    }
+  },
+  "25": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": ["17", 0],
+      "lora_name": "gmcj_c1-st6000.safetensors",
+      "strength_model": 0.7
+    }
+  },
+  "21": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": ["16", 0],
+      "prompt": "masterpiece best quality",
+      "negative_prompt": "低质量，模糊，畸形手指，多余肢体，五官崩坏，水印，丑陋，阴暗，多人",
+      "resolution": 1024,
+      "vae": ["10", 0]
+    }
+  },
+  "1": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["25", 0],
+      "seed": 987654321,
+      "steps": 25,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": ["21", 0],
+      "negative": ["21", 1],
+      "latent_image": ["21", 2],
+      "denoise": 1.0
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["1", 0],
+      "vae": ["10", 0]
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["12", 0],
+      "filename_prefix": "HuidaMaliang"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# ---- 依赖 ----
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- 构建产物 ----
+dist/
+*.exe
+*.log
+*.tmp
+
+# ---- 生成图 / 实验素材 ----
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.b64
+*.miora
+
+# 但保留品牌图标
+!apps/desktop/icon.png
+!apps/desktop/icon.ico
+!apps/desktop/logo_source.png
+!apps/monitor/icon.png
+!apps/monitor/icon.ico
+!server/web/logo.png
+
+# ---- 备份文件 ----
+*.bak
+*.bak_*
+*.before_*
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- 内部 / 实验性内容不发布 ----
+experiments/
+docs/
+.workbuddy/
+inpaint_ab/
+lab2_imgs/
+tmp_imgs/
+tp2_work/
